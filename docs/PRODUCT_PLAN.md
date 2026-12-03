@@ -7,13 +7,14 @@ Bangla-speaking learners of modern Greek, especially people living and working i
 - Native Android home screen with the requested Assalamu alaikum greeting.
 - Offline vocabulary sections: daily conversation, painting, construction, restaurant, olive/agriculture, cleaning/hotel, factory/shop, driving/delivery, and business/accounting.
 - Tap a vocabulary card to request Greek text-to-speech from the device.
-- A short multiple-choice quiz with Bangla prompts and Bangla feedback.
+- A 20-question beginner multiple-choice quiz with Bangla prompts/options and Bangla feedback.
+- Cumulative quiz XP saved locally on the device using Android preferences.
 - Searchable starter list of 20 Greek cities with Greek, English and Bangla names.
 - Basic Help Center topic entry points and a common Greek help phrase.
 - No account or personal-data collection in this starter.
 
 ## Still required before a real public release
-- Expand and professionally review the vocabulary and structured lesson sequence; add progress persistence, XP/levels and a larger question bank.
+- Expand and professionally review the vocabulary and structured lesson sequence; add lesson completion, levels, streaks and a larger question bank. Quiz XP is now saved locally, but full learner progress is not implemented.
 - Verify every Greek spelling, transliteration and Bengali pronunciation with a qualified speaker; device TTS availability and quality vary.
 - Expand My Greece to a complete, maintained city directory and add a real map/GPS experience.
 - Build Help Center answers with reliable current transport, accommodation, local-service and emergency sources; show source dates and avoid claiming live data without verification.
@@ -24,7 +25,7 @@ Bangla-speaking learners of modern Greek, especially people living and working i
 - Create a signed release build, verify APK on real Android devices, and prepare Play Store listing and compliance materials.
 
 ## Build status
-The previous build failed because Maven Central returned HTTP 429 rate limits while resolving dependencies. A Google-hosted Maven Central mirror and retry-enabled CI workflow have now been added. The new CI run must complete successfully before an APK can be called build-verified. A debug APK is not a Play Store release.
+A debug APK build completed successfully on GitHub Actions for the earlier starter commit. The beginner quiz and local XP persistence have since been changed; the updated commit still needs a fresh successful CI build and device testing. A debug APK is not a Play Store release.
 
 ## Privacy and release principles
 - Do not collect sensitive information unless strictly necessary and clearly explained.
