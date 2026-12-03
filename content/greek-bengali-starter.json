@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "languagePair": "bn-el",
+  "note": "Starter learning content. Bengali pronunciations are learner aids; audio/native-speaker review is still required.",
+  "categories": [
+    {
+      "id": "everyday",
+      "title_bn": "দৈনন্দিন কথা",
+      "items": [
+        {"el":"Καλημέρα","latin":"Kaliméra","bn_pronunciation":"কালিমেরা","bn_meaning":"সুপ্রভাত"},
+        {"el":"Καλησπέρα","latin":"Kalispéra","bn_pronunciation":"কালিসপেরা","bn_meaning":"শুভ সন্ধ্যা"},
+        {"el":"Ευχαριστώ","latin":"Efharistó","bn_pronunciation":"এফহারিস্তো","bn_meaning":"ধন্যবাদ"},
+        {"el":"Παρακαλώ","latin":"Parakaló","bn_pronunciation":"পারাকালো","bn_meaning":"অনুগ্রহ করে / স্বাগতম"},
+        {"el":"Ναι","latin":"Ne","bn_pronunciation":"নে","bn_meaning":"হ্যাঁ"},
+        {"el":"Όχι","latin":"Óhi","bn_pronunciation":"ওখি","bn_meaning":"না"},
+        {"el":"Πόσο κάνει;","latin":"Póso káni?","bn_pronunciation":"পোসো কানি?","bn_meaning":"দাম কত?"},
+        {"el":"Ακριβό","latin":"Akrivó","bn_pronunciation":"আক্রিভো","bn_meaning":"দামি"},
+        {"el":"Φτηνό","latin":"Ftinó","bn_pronunciation":"ফতিনি","bn_meaning":"সস্তা"},
+        {"el":"Μόνο ένα","latin":"Móno éna","bn_pronunciation":"মোনো এনা","bn_meaning":"মাত্র একটি"}
+      ]
+    },
+    {
+      "id": "painting",
+      "title_bn": "রং করার কাজ",
+      "items": [
+        {"el":"χρώμα","latin":"hróma","bn_pronunciation":"খ্রোমা","bn_meaning":"রং"},
+        {"el":"μπογιά","latin":"bogiá","bn_pronunciation":"বোগিয়া","bn_meaning":"পেইন্ট"},
+        {"el":"πινέλο","latin":"pinélo","bn_pronunciation":"পিনেলো","bn_meaning":"তুলি"},
+        {"el":"ρολό","latin":"roló","bn_pronunciation":"রোলো","bn_meaning":"রোলার"},
+        {"el":"τοίχος","latin":"tíhos","bn_pronunciation":"তিখোস","bn_meaning":"দেয়াল"},
+        {"el":"ταβάνι","latin":"taváni","bn_pronunciation":"তাভানি","bn_meaning":"ছাদ"},
+        {"el":"αστάρι","latin":"astári","bn_pronunciation":"আস্তারি","bn_meaning":"প্রাইমার"},
+        {"el":"στόκος","latin":"stókos","bn_pronunciation":"স্তোকোস","bn_meaning":"ওয়াল পুটি"},
+        {"el":"τρίβω","latin":"trívo","bn_pronunciation":"ত্রিভো","bn_meaning":"ঘষে মসৃণ করা"},
+        {"el":"βάφω","latin":"váfo","bn_pronunciation":"ভাফো","bn_meaning":"রং করা"}
+      ]
+    },
+    {
+      "id": "construction",
+      "title_bn": "নির্মাণকাজ",
+      "items": [
+        {"el":"εργαλείο","latin":"ergalío","bn_pronunciation":"এরগালিও","bn_meaning":"যন্ত্রপাতি"},
+        {"el":"σκάλα","latin":"ská-la","bn_pronunciation":"স্কালা","bn_meaning":"মই"},
+        {"el":"μέτρο","latin":" métro","bn_pronunciation":"মেত্রো","bn_meaning":"মাপার ফিতা"},
+        {"el":"τσιμέντο","latin":"tsiménto","bn_pronunciation":"ৎসিমেন্তো","bn_meaning":"সিমেন্ট"},
+        {"el":"τούβλο","latin":"túvlo","bn_pronunciation":"তুভলো","bn_meaning":"ইট"},
+        {"el":"γάντια","latin":"gántia","bn_pronunciation":"গান্দিয়া","bn_meaning":"হাতমোজা"}
+      ]
+    },
+    {
+      "id": "restaurant",
+      "title_bn": "রেস্টুরেন্টের কাজ",
+      "items": [
+        {"el":"κουζίνα","latin":"kouzína","bn_pronunciation":"কুজিনা","bn_meaning":"রান্নাঘর"},
+        {"el":"σερβιτόρος","latin":"servitóros","bn_pronunciation":"সেরভিতোরোস","bn_meaning":"ওয়েটার"},
+        {"el":"λογαριασμός","latin":"logariasmós","bn_pronunciation":"লোগারিয়াসমোস","bn_meaning":"বিল"},
+        {"el":"πιάτο","latin":"piáto","bn_pronunciation":"পিয়াতো","bn_meaning":"প্লেট"},
+        {"el":"νερό","latin":"neró","bn_pronunciation":"নেরো","bn_meaning":"পানি"}
+      ]
+    },
+    {
+      "id": "olive_harvest",
+      "title_bn": "জলপাই সংগ্রহ",
+      "items": [
+        {"el":"ελιά","latin":"eliá","bn_pronunciation":"এলিয়া","bn_meaning":"জলপাই"},
+        {"el":"ελαιόλαδο","latin":"eleólado","bn_pronunciation":"এলিওলাদো","bn_meaning":"অলিভ অয়েল"},
+        {"el":"δέντρο","latin":"déntro","bn_pronunciation":"দেন্দ্রো","bn_meaning":"গাছ"},
+        {"el":"δίχτυ","latin":"díhty","bn_pronunciation":"দিখতি","bn_meaning":"জাল"},
+        {"el":"μαζεύω","latin":"mazévo","bn_pronunciation":"মাজেভো","bn_meaning":"কুড়ানো / সংগ্রহ করা"}
+      ]
+    },
+    {
+      "id": "business_accounting",
+      "title_bn": "ব্যবসার হিসাব",
+      "items": [
+        {"el":"έσοδα","latin":"ésoda","bn_pronunciation":"এসোদা","bn_meaning":"আয়"},
+        {"el":"έξοδα","latin":"éksoda","bn_pronunciation":"এক্সোদা","bn_meaning":"খরচ"},
+        {"el":"κέρδος","latin":"kérdos","bn_pronunciation":"কেরদোস","bn_meaning":"লাভ"},
+        {"el":"ζημιά","latin":"zimiá","bn_pronunciation":"জিমিয়া","bn_meaning":"লোকসান"},
+        {"el":"απόδειξη","latin":"apódiksi","bn_pronunciation":"আপোদিক্সি","bn_meaning":"রসিদ"},
+        {"el":"λογιστής","latin":"logistís","bn_pronunciation":"লোগিস্তিস","bn_meaning":"হিসাবরক্ষক"},
+        {"el":"σύνολο","latin":"sýnolo","bn_pronunciation":"সিনোলো","bn_meaning":"মোট"},
+        {"el":"τιμή","latin":"timí","bn_pronunciation":"তিমি","bn_meaning":"দাম"}
+      ]
+    }
+  ]
+}
