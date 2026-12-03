@@ -1,40 +1,33 @@
 # Shikhun Greek — Product Plan
 
 ## Audience and language
-Bangla-speaking learners of Greek, especially people living and working in Greece. Interface explanations should be in Bangla, with English transliteration as a support.
+Bangla-speaking learners of modern Greek, especially people living and working in Greece. Bangla is the primary explanation language, with Greek spelling, Latin transliteration, Bengali-script pronunciation and Bengali meaning.
 
-## Learning content requirements
-Every vocabulary entry should be reviewed for natural modern Greek and include:
-- Greek spelling
-- Latin transliteration
-- Bengali-script pronunciation guide
-- Bengali meaning
-- Audio pronunciation when available
+## Implemented in the current starter MVP (not production complete)
+- Native Android home screen with the requested Assalamu alaikum greeting.
+- Offline vocabulary sections: daily conversation, painting, construction, restaurant, olive/agriculture, cleaning/hotel, factory/shop, driving/delivery, and business/accounting.
+- Tap a vocabulary card to request Greek text-to-speech from the device.
+- A short multiple-choice quiz with Bangla prompts and Bangla feedback.
+- Searchable starter list of 20 Greek cities with Greek, English and Bangla names.
+- Basic Help Center topic entry points and a common Greek help phrase.
+- No account or personal-data collection in this starter.
 
-## Planned learning areas
-1. Daily conversation and survival Greek
-2. Lessons, practice, multiple-choice quizzes, XP and levels
-3. Painting and decorating
-4. Building and construction
-5. Restaurant and kitchen
-6. Olive harvesting and agriculture
-7. Cleaning, hotel, factory and shop
-8. Driving and delivery
-9. Business and accounting vocabulary
+## Still required before a real public release
+- Expand and professionally review the vocabulary and structured lesson sequence; add progress persistence, XP/levels and a larger question bank.
+- Verify every Greek spelling, transliteration and Bengali pronunciation with a qualified speaker; device TTS availability and quality vary.
+- Expand My Greece to a complete, maintained city directory and add a real map/GPS experience.
+- Build Help Center answers with reliable current transport, accommodation, local-service and emergency sources; show source dates and avoid claiming live data without verification.
+- Add photo translation using an appropriate on-device or secure service workflow.
+- Add proper accessibility, responsive layouts, automated tests, device testing, crash handling and localization review.
+- Create a privacy policy, data inventory, consent flow and security review before any analytics, accounts, ads or payments.
+- Implement ads and premium billing only after policy/legal review; no ads or payments are implemented in this starter.
+- Create a signed release build, verify APK on real Android devices, and prepare Play Store listing and compliance materials.
 
-## Product areas
-- Help Center for transport, housing, services and everyday questions
-- My Greece searchable city directory and map
-- Photo translation
-- Offline access to core lessons
+## Build status
+The previous build failed because Maven Central returned HTTP 429 rate limits while resolving dependencies. A Google-hosted Maven Central mirror and retry-enabled CI workflow have now been added. The new CI run must complete successfully before an APK can be called build-verified. A debug APK is not a Play Store release.
 
-## Trust, safety and release
-- Do not claim real-time schedules, prices or availability without checking reliable current sources.
+## Privacy and release principles
 - Do not collect sensitive information unless strictly necessary and clearly explained.
 - Use secure storage and minimal permissions.
-- Add privacy policy, consent and ad disclosures before release.
+- Never claim real-time schedules, prices or availability without checking reliable current sources.
 - Test on real Android devices and resolve build/runtime issues before distributing.
-- Premium billing and advertising must comply with Google Play policies and applicable law.
-
-## Release status
-The first Android starter has been committed. Most planned features are not implemented. APK build and device testing remain required.
