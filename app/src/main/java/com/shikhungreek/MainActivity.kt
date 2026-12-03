@@ -13,14 +13,31 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     private var tts: TextToSpeech? = null
     private var qi=0
     private var score=0
+    private var totalXp=0
+    private lateinit var prefs: android.content.SharedPreferences
     private data class Word(val gr:String,val en:String,val bnSound:String,val meaning:String)
     private data class Quiz(val q:String,val opts:List<String>,val answer:Int,val note:String)
     private val quiz=listOf(
-        Quiz("“ধন্যবাদ” গ্রিক ভাষায় কোনটি?",listOf("Γεια σου","Ευχαριστώ","Όχι"),1,"Ευχαριστώ = ধন্যবাদ"),
-        Quiz("“হ্যাঁ” গ্রিক ভাষায় কোনটি?",listOf("Ναι","Όχι","Παρακαλώ"),0,"Ναι = হ্যাঁ"),
-        Quiz("“দামি” গ্রিক ভাষায় কোনটি?",listOf("Φθηνό","Ακριβό","Νερό"),1,"Ακριβό = দামি"),
-        Quiz("“সস্তা” গ্রিক ভাষায় কোনটি?",listOf("Ακριβό","Φθηνό","Καλημέρα"),1,"Φθηνό = সস্তা"),
-        Quiz("“পানি” গ্রিক ভাষায় কোনটি?",listOf("Νερό","Ψωμί","Σπίτι"),0,"Νερό = পানি")
+        Quiz("Efharistó (এফহারিস্তো) এর অর্থ কী?",listOf("হ্যালো","ধন্যবাদ","না"),1,"Ευχαριστώ (Efharistó) = ধন্যবাদ"),
+        Quiz("Ne (নে) এর অর্থ কী?",listOf("হ্যাঁ","না","পানি"),0,"Ναι (Ne) = হ্যাঁ"),
+        Quiz("Akrivó (আক্রিভো) এর অর্থ কী?",listOf("সস্তা","দামি","নতুন"),1,"Ακριβό (Akrivó) = দামি"),
+        Quiz("Fthinó (ফথিনো) এর অর্থ কী?",listOf("দামি","সস্তা","বড়"),1,"Φθηνό (Fthinó) = সস্তা"),
+        Quiz("Neró (নেরো) এর অর্থ কী?",listOf("পানি","রুটি","বাড়ি"),0,"Νερό (Neró) = পানি"),
+        Quiz("Psomí (প্সোমি) এর অর্থ কী?",listOf("দুধ","রুটি","মাছ"),1,"Ψωμί (Psomí) = রুটি"),
+        Quiz("Spíti (স্পিতি) এর অর্থ কী?",listOf("বাড়ি","রাস্তা","দোকান"),0,"Σπίτι (Spíti) = বাড়ি"),
+        Quiz("Dómos নয়, Drómos (দ্রোমোস) এর অর্থ কী?",listOf("রাস্তা","দরজা","গাড়ি"),0,"Δρόμος (Drómos) = রাস্তা"),
+        Quiz("Hróma (খ্রোমা) এর অর্থ কী?",listOf("তুলি","রং","দেয়াল"),1,"Χρώμα (Hróma) = রং"),
+        Quiz("Pinélo (পিনেলো) এর অর্থ কী?",listOf("রোলার","তুলি","পুটি"),1,"Πινέλο (Pinélo) = তুলি"),
+        Quiz("Toíhos (তিখোস) এর অর্থ কী?",listOf("দেয়াল","ছাদ","মেঝে"),0,"Τοίχος (Toíhos) = দেয়াল"),
+        Quiz("Elía (এলিয়া) এর অর্থ কী?",listOf("জলপাই","আলু","গম"),0,"Ελιά (Elía) = জলপাই"),
+        Quiz("Éxoda (এক্সোদা) এর অর্থ কী?",listOf("আয়","খরচ","লাভ"),1,"Έξοδα (Éxoda) = খরচ"),
+        Quiz("Kérdos (কেরদোস) এর অর্থ কী?",listOf("ক্ষতি","লাভ","রসিদ"),1,"Κέρδος (Kérdos) = লাভ"),
+        Quiz("Apódixi (আপোদিক্সি) এর অর্থ কী?",listOf("রসিদ","ঠিকানা","সময়"),0,"Απόδειξη (Apódixi) = রসিদ"),
+        Quiz("Katharízo (কাথারিজো) এর অর্থ কী?",listOf("আমি পরিষ্কার করি","আমি রান্না করি","আমি গাড়ি চালাই"),0,"Καθαρίζω (Katharízo) = আমি পরিষ্কার করি"),
+        Quiz("Domátio (দোমাতিও) এর অর্থ কী?",listOf("দোকান","রুম","হোটেল"),1,"Δωμάτιο (Domátio) = রুম"),
+        Quiz("Timí (তিমি) এর অর্থ কী?",listOf("দাম","সময়","কাজ"),0,"Τιμή (Timí) = দাম"),
+        Quiz("Parádosi (পারাদোসি) এর অর্থ কী?",listOf("ডেলিভারি","ঠিকানা","বাস"),0,"Παράδοση (Parádosi) = ডেলিভারি"),
+        Quiz("Kaliméra (কালিমেরা) এর অর্থ কী?",listOf("শুভরাত্রি","সুপ্রভাত","ধন্যবাদ"),1,"Καλημέρα (Kaliméra) = সুপ্রভাত")
     )
     private val groups=linkedMapOf(
       "দৈনন্দিন কথা" to listOf(Word("Γεια σου","Yia sou","ইয়া সু","হ্যালো"),Word("Καλημέρα","Kaliméra","কালিমেরা","সুপ্রভাত"),Word("Ευχαριστώ","Efharistó","এফহারিস্তো","ধন্যবাদ"),Word("Παρακαλώ","Parakaló","পারাকালো","দয়া করে / স্বাগতম"),Word("Ναι","Ne","নে","হ্যাঁ"),Word("Όχι","Ohi","ওহি","না"),Word("Πόσο κάνει;","Póso káni?","পোসো কানি","দাম কত?"),Word("Ακριβό","Akrivó","আক্রিভো","দামি"),Word("Φθηνό","Fthinó","ফথিনো","সস্তা"),Word("Με","Me","মে","সাথে"),Word("Χωρίς","Horís","হোরিস","ছাড়া")),
@@ -34,7 +51,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
       "Business / Accounting" to listOf(Word("Έσοδα","Ésoda","এসোদা","আয়"),Word("Έξοδα","Éxoda","এক্সোদা","খরচ"),Word("Κέρδος","Kérdos","কেরদোস","লাভ"),Word("Ζημιά","Zimiá","জিমিয়া","ক্ষতি"),Word("Απόδειξη","Apódixi","আপোদিক্সি","রসিদ"))
     )
     private val cities=listOf("Αθήνα — Athens — এথেন্স","Θεσσαλονίκη — Thessaloniki — থেসালোনিকি","Πάτρα — Patra — পাত্রা","Καλαμάτα — Kalamata — কালামাতা","Ηράκλειο — Heraklion — ইরাক্লিও","Λάρισα — Larissa — লারিসা","Βόλος — Volos — ভোলোস","Ιωάννινα — Ioannina — ইয়ানিনা","Χανιά — Chania — খানিয়া","Ρόδος — Rhodes — রোদোস","Κέρκυρα — Corfu — কেরকিরা","Καβάλα — Kavala — কাভালা","Τρίπολη — Tripoli — ত্রিপোলি","Σπάρτη — Sparta — স্পার্টি","Κόρινθος — Corinth — কোরিন্থোস","Πύργος — Pyrgos — পিরগোস","Ναύπλιο — Nafplio — নাফপ্লিও","Κατερίνη — Katerini — কাতেরিনি","Ξάνθη — Xanthi — জান্থি","Σέρρες — Serres — সেরেস")
-    override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);tts=TextToSpeech(this,this);home()}
+    override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);prefs=getSharedPreferences("shikhun_greek_progress",MODE_PRIVATE);totalXp=prefs.getInt("xp",0);tts=TextToSpeech(this,this);home()}
     override fun onInit(status:Int){if(status==TextToSpeech.SUCCESS)tts?.language=Locale("el","GR")}
     override fun onDestroy(){tts?.stop();tts?.shutdown();super.onDestroy()}
     private fun shell(title:String){
@@ -46,13 +63,13 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     private fun button(s:String,act:()->Unit){page.addView(Button(this).apply{text=s;isAllCaps=false;setOnClickListener{act()}})}
     private fun home(){
       shell("Shikhun Greek");label("বাংলায় গ্রিক ভাষা শিখুন • Greek + English + বাংলা উচ্চারণ + অর্থ",16)
-      label("এই সংস্করণে পাঠ, শব্দভান্ডার, কুইজ ও শহর তালিকা অফলাইনে চলে।",14)
+      label("এই সংস্করণে পাঠ, শব্দভান্ডার, কুইজ ও শহর তালিকা অফলাইনে চলে।",14);label("তোমার মোট XP: $totalXp",16,true)
       button("📘 পাঠ ও শব্দভান্ডার"){categories()}
       button("🧠 কুইজ / XP"){qi=0;score=0;question()}
       button("🇬🇷 My Greece — শহর খুঁজুন"){cityPage()}
       button("❔ Help Center"){help()}
       label("গোপনীয়তা: এই প্রাথমিক সংস্করণে অ্যাকাউন্ট বা ব্যক্তিগত তথ্য সংগ্রহ হয় না।",13)
-      label("লাইভ বাস/ট্রেন সময়, বুকিং, পূর্ণ মানচিত্র, বিজ্ঞাপন ও পেমেন্ট এখনো যুক্ত হয়নি।",13)
+      label("লাইভ বাস/ট্রেন সময়, বুকিং, পূর্ণ মানচিত্র, ছবি অনুবাদ, বিজ্ঞাপন ও পেমেন্ট এখনো যুক্ত হয়নি।",13)
     }
     private fun categories(){shell("পাঠ ও শব্দভান্ডার");groups.keys.forEach{n->button(n){words(n)}}}
     private fun words(n:String){
@@ -66,10 +83,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
       }
     }
     private fun question(){
-      shell("কুইজ • স্কোর "+score+" / "+quiz.size)
-      if(qi>=quiz.size){label("কুইজ শেষ! স্কোর: "+score+" / "+quiz.size,22,true);button("আবার কুইজ দাও"){qi=0;score=0;question()};return}
+      shell("কুইজ • স্কোর "+score+" / "+quiz.size+" • XP "+totalXp)
+      if(qi>=quiz.size){label("কুইজ শেষ! স্কোর: "+score+" / "+quiz.size,22,true);label("মোট XP: "+totalXp,18,true);button("আবার কুইজ দাও"){qi=0;score=0;question()};return}
       val q=quiz[qi];label("প্রশ্ন "+(qi+1)+": "+q.q,20,true)
-      q.opts.forEachIndexed{i,opt->button(opt){if(i==q.answer)score++;shell("কুইজের ফল");label(if(i==q.answer)"সঠিক উত্তর! ✓" else "এবার সঠিক হয়নি।",21,true);label(q.note);button("পরের প্রশ্ন"){qi++;question()}}}
+      q.opts.forEachIndexed{i,opt->button(opt){if(i==q.answer){score++;totalXp+=10;prefs.edit().putInt("xp",totalXp).apply()};shell("কুইজের ফল");label(if(i==q.answer)"সঠিক উত্তর! ✓" else "এবার সঠিক হয়নি।",21,true);label(q.note);button("পরের প্রশ্ন"){qi++;question()}}}
     }
     private fun cityPage(){
       shell("My Greece — শহর");val search=EditText(this).apply{hint="শহরের নাম লিখুন"};page.addView(search)
