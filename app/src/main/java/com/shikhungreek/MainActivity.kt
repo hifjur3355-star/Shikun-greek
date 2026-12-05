@@ -51,7 +51,43 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
       "Business / Accounting" to listOf(Word("Έσοδα","Ésoda","এসোদা","আয়"),Word("Έξοδα","Éxoda","এক্সোদা","খরচ"),Word("Κέρδος","Kérdos","কেরদোস","লাভ"),Word("Ζημιά","Zimiá","জিমিয়া","ক্ষতি"),Word("Απόδειξη","Apódixi","আপোদিক্সি","রসিদ"))
     )
     private val cities=listOf("Αθήνα — Athens — এথেন্স","Θεσσαλονίκη — Thessaloniki — থেসালোনিকি","Πάτρα — Patra — পাত্রা","Καλαμάτα — Kalamata — কালামাতা","Ηράκλειο — Heraklion — ইরাক্লিও","Λάρισα — Larissa — লারিসা","Βόλος — Volos — ভোলোস","Ιωάννινα — Ioannina — ইয়ানিনা","Χανιά — Chania — খানিয়া","Ρόδος — Rhodes — রোদোস","Κέρκυρα — Corfu — কেরকিরা","Καβάλα — Kavala — কাভালা","Τρίπολη — Tripoli — ত্রিপোলি","Σπάρτη — Sparta — স্পার্টি","Κόρινθος — Corinth — কোরিন্থোস","Πύργος — Pyrgos — পিরগোস","Ναύπλιο — Nafplio — নাফপ্লিও","Κατερίνη — Katerini — কাতেরিনি","Ξάνθη — Xanthi — জান্থি","Σέρρες — Serres — সেরেস","Αλεξανδρούπολη — Alexandroupoli — আলেকজান্দ্রুপোলি","Καλαμάτα — Kalamata — কালামাতা","Κομοτηνή — Komotini — কোমোতিনি","Δράμα — Drama — দ্রামা","Βέροια — Veria — ভেরিয়া","Έδεσσα — Edessa — এধেসা","Λαμία — Lamia — লামিয়া","Χαλκίδα — Chalkida — খালকিদা","Θήβα — Thebes — থিভা","Λιβαδειά — Livadeia — লিভাধিয়া","Άργος — Argos — আরগোস","Κιάτο — Kiato — কিয়াতো","Αίγιο — Aigio — আইয়িও","Αμαλιάδα — Amaliada — আমালিয়াদা","Γύθειο — Gythio — গিথিও","Μονεμβασιά — Monemvasia — মোনেমভাসিয়া","Κυπαρισσία — Kyparissia — কিপারিসিয়া","Πύλος — Pylos — পিলোস","Μεσσήνη — Messini — মেসিনি","Φιλιατρά — Filiatra — ফিলিয়াত্রা","Κόρινθος — Corinth — কোরিন্থোস","Λουτράκι — Loutraki — লুত্রাকি","Σαντορίνη — Santorini — সান্তোরিনি","Μύκονος — Mykonos — মিকোনোস","Λέσβος — Lesvos — লেসভোস","Χίος — Chios — খিওস","Σάμος — Samos — সামোস","Κως — Kos — কোস","Ζάκυνθος — Zakynthos — জাকিনথোস","Κεφαλονιά — Kefalonia — কেফালোনিয়া","Λευκάδα — Lefkada — লেফকাদা","Νάξος — Naxos — নাক্সোস","Πάρος — Paros — পারোস","Τήνος — Tinos — তিনোস","Κάλυμνος — Kalymnos — কালিমনোস","Καστοριά — Kastoria — কাস্তোরিয়া","Φλώρινα — Florina — ফ্লোরিনা","Γρεβενά — Grevena — গ্রেভেনা","Κιλκίς — Kilkis — কিলকিস","Πολύγυρος — Polygyros — পলিগিরোস","Ορεστιάδα — Orestiada — ওরেস্তিয়াদা")
-    override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);prefs=getSharedPreferences("shikhun_greek_progress",MODE_PRIVATE);totalXp=prefs.getInt("xp",0);tts=TextToSpeech(this,this);home()}
+    private fun loadVocabularyAsset(){
+      try {
+        val root=org.json.JSONObject(assets.open("vocabulary-bn-el.json").bufferedReader().use{it.readText()})
+        val categories=root.getJSONArray("categories")
+        val target=mapOf(
+          "painting" to "Painting / রংয়ের কাজ",
+          "construction" to "Building / Construction",
+          "restaurant" to "Restaurant / Kitchen",
+          "olive" to "Olive / Agriculture",
+          "agriculture" to "Olive / Agriculture",
+          "cleaning" to "Cleaning / Hotel",
+          "hotel" to "Cleaning / Hotel",
+          "factory" to "Factory / Shop",
+          "shop" to "Factory / Shop",
+          "delivery" to "Driving / Delivery",
+          "accounting" to "Business / Accounting"
+        )
+        for(i in 0 until categories.length()){
+          val category=categories.getJSONObject(i)
+          val key=target[category.optString("id")] ?: continue
+          val merged=groups[key].orEmpty().toMutableList()
+          val words=category.getJSONArray("words")
+          for(j in 0 until words.length()){
+            val item=words.getJSONArray(j)
+            if(item.length()<4) continue
+            val greek=item.getString(0)
+            if(merged.none{it.gr==greek}){
+              merged.add(Word(greek,item.getString(1).trim(),item.getString(2),item.getString(3)))
+            }
+          }
+          groups[key]=merged
+        }
+      } catch(_:Exception) {
+        // Keep the built-in starter vocabulary available if the optional asset cannot be read.
+      }
+    }
+    override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);prefs=getSharedPreferences("shikhun_greek_progress",MODE_PRIVATE);totalXp=prefs.getInt("xp",0);tts=TextToSpeech(this,this);loadVocabularyAsset();home()}
     override fun onInit(status:Int){if(status==TextToSpeech.SUCCESS)tts?.language=Locale("el","GR")}
     override fun onDestroy(){tts?.stop();tts?.shutdown();super.onDestroy()}
     private fun shell(title:String){
